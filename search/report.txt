@@ -1,0 +1,40 @@
+Files:
+/home/rayan/OS_Project/system_report.txt
+/home/rayan/OS_Project/backup/renamed.txt
+/home/rayan/OS_Project/backup/menu_backup_2026-12-12_19-35-14/file1.txt
+/home/rayan/OS_Project/backup/backup_2026-12-12_19-34-10/file1.txt
+/home/rayan/OS_Project/files/file1.txt
+/home/rayan/OS_Project/team.txt
+/home/rayan/OS_Project/feature.txt
+/home/rayan/OS_Project/restored/file1.txt
+/home/rayan/OS_Project/permissions/test.txt
+/home/rayan/OS_Project/documents/file2.txt
+/home/rayan/OS_Project/search/report.txt
+/home/rayan/OS_Project/search/names.txt
+Matching lines:
+2:Rayan
+6:Rayan
+First lines:
+Ahmed
+Rayan
+Omar
+Last lines:
+Khalid
+Rayan
+Sara
+Sorted names:
+Ahmed
+Ahmed
+Khalid
+Omar
+Rayan
+Rayan
+Sara
+Unique names:
+Ahmed
+Khalid
+Omar
+Rayan
+Sara
+Total lines:
+7 /home/rayan/OS_Project/search/names.txt

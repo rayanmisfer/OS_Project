@@ -1,19 +1,41 @@
 #!/bin/bash
-BASE="$HOME/OS_Project"
 
-mkdir -p "$BASE/files" "$BASE/backup" "$BASE/documents"
+PROJECT="$HOME/OS_Project"
 
-echo "First file" > "$BASE/files/file1.txt"
-echo "Second file" > "$BASE/files/file2.txt"
+mkdir -p "$PROJECT/files" "$PROJECT/backup" "$PROJECT/documents"
 
-cp "$BASE/files/file1.txt" "$BASE/backup/"
-mv "$BASE/files/file2.txt" "$BASE/documents/"
-mv "$BASE/backup/file1.txt" "$BASE/backup/renamed.txt"
+cd "$PROJECT" || exit 1
 
-mkdir -p "$BASE/test"
-touch "$BASE/test/delete.txt"
-rm "$BASE/test/delete.txt"
-rmdir "$BASE/test"
+if [ ! -f files/file1.txt ]; then
+    echo "This is file 1" > files/file1.txt
+else
+    echo "file1.txt already exists."
+fi
 
-echo "Project structure:"
-find "$BASE" -maxdepth 2 -type f
+if [ ! -f files/file2.txt ] && [ ! -f documents/file2.txt ]; then
+    echo "This is file 2" > files/file2.txt
+fi
+
+if [ ! -f backup/file1_copy.txt ] && [ -f files/file1.txt ]; then
+    cp files/file1.txt backup/file1_copy.txt
+fi
+
+if [ -f files/file2.txt ] && [ ! -f documents/file2.txt ]; then
+    mv files/file2.txt documents/file2.txt
+fi
+
+if [ -f backup/file1_copy.txt ] && [ ! -f backup/renamed.txt ]; then
+    mv backup/file1_copy.txt backup/renamed.txt
+fi
+
+echo "Test file" > files/delete_me.txt
+
+if [ -f files/delete_me.txt ]; then
+    rm files/delete_me.txt
+    echo "Designated test file removed."
+fi
+
+echo "Project directory:"
+find "$PROJECT" -maxdepth 2 -print
+
+echo "Task 1 completed."
